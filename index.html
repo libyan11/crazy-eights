@@ -19,6 +19,7 @@
 <script>/* connection tools load in the background, so the page shows at once; room actions wait for NET */window.NET=Promise.all(['vendor/peerjs-1.5.4.min.js','vendor/mqtt-5.10.1.min.js'].map(function(s){return new Promise(function(r){var e=document.createElement('script');e.src=s;e.async=false;e.onload=e.onerror=function(){r()};document.head.appendChild(e)})})).then(function(){window.NET_DONE=1});</script>
 <script>/* Game Night mode: only on night links */if(/[?&]night=/.test(location.search))document.write('<script src="/night.js"><\/script>')</script>
 <script>/* end-of-game card (rating + next-game suggestions): shared file on the hub, online and local only */if(/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var s=document.createElement("script");s.src="/gn-end.js";document.head.appendChild(s)}</script>
+<script>/* language picked on the main page: shared file on the hub, English loads nothing */try{if(/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/^"?(en)?"?$/.test(localStorage.getItem("gn-lang")||"")){var s=document.createElement("script");s.src="/gn-lang.js";document.head.appendChild(s)}}catch(e){}</script>
 <style>
 /* Layout: a quiz-show stage. The question big in the middle, a countdown ring, your number pad underneath; the reveal draws everyone's guess on a line with the real answer. */
 :root {
@@ -1038,6 +1039,7 @@ function openRules() {
     <li><b>Nothing fits?</b> Draw a card. If it fits you may play it; if not, your turn ends. (The host can switch to "draw until you can play".)</li>
     <li><b>Action cards</b> (if the host has them on). <b>2:</b> the next player draws 2, unless they play a 2 too, which passes on 4, and so on. <b>J:</b> skip the next player. <b>A:</b> reverse the direction (with two players, you go again).</li>
     <li><b>Scoring.</b> Whoever empties their hand wins the round and scores the cards left in everyone else's hands: 8s are 50, J Q K are 10, aces 1, the rest their number.</li>
+    <li><b>Stuck.</b> If nobody can play or draw, the lowest hand wins the round.</li>
     <li><b>Winning.</b> One round, or first to 100 or 200 points.</li>
   </ul>
   <div class="sheet-actions"><button class="btn primary" type="button" data-close>Got it</button></div>`);
